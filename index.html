@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']]
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <title>Induksi Matematika Solver</title>
+</head>
+<body class="bg-[#050505] overflow-hidden">
+    <section class="flex gap-6 justify-between w-screen px-16 py-12 h-screen">
+        <div class="w-[100%] flex flex-col h-full overflow-hidden">
+            <div id="output-container" class="flex-1 overflow-y-auto pr-4 custom-scroll space-y-12 pb-8">
+                <div class="flex flex-col">
+                    <span id="label-dik" class="text-[#5F5F5F] text-sm font-bold tracking-widest"></span>
+                    <div id="out-soal" class="text-xl text-white mt-2 min-h-[40px]"></div>
+                </div>
+                <div>
+                    <span class="text-[#5F5F5F] text-sm font-bold"><span id="n-display"></span></span>
+                    <div id="out-cek" class="text-lg text-white mt-2"></div>
+                </div>
+                <div class="flex flex-col">
+                    <span id="label-pembuktian" class="text-[#5F5F5F] text-sm font-bold tracking-widest uppercase"></span>
+                    <div class="mt-4">
+                        <span id="label-basis" class="text-[#5F5F5F] text-base font-semibold"></span>
+                        <div id="out-basis" class="text-lg text-white mt-2 pl-4"></div>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span id="label-hipotesis" class="text-[#5F5F5F] text-base font-semibold"></span>
+                    <span id="sub-hipotesis" class="text-[#5F5F5F] text-sm italic"></span>
+                    <div id="out-hipotesis" class="text-lg text-white mt-2 pl-4"></div>
+                </div>
+                <div class="flex flex-col">
+                    <span id="label-induksi" class="text-[#5F5F5F] text-base font-semibold"></span>
+                    <div id="out-induksi" class="text-lg text-white mt-2 pl-4"></div>
+                </div>
+
+                <div id="empty-state" class="flex-1 flex items-center justify-center">
+                    <p class="text-white text-base"><span class="font-bold text-lg">Welcome</span>, <i>to the Induksi Matematika Solver!</i></p>
+                </div>
+            </div>
+
+            <div class="w-full pt-6 bg-[#050505] border-t border-[#5F5F5F]/30">
+                <div class="flex w-full bg-[#0B0B0B] rounded-full px-4 py-2 items-center">
+                    <input id="input-n" placeholder="masukan n"
+                        class="flex-1 text-base text-white bg-transparent focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        type="number">
+                    <button onclick="solve()"
+                        class="px-8 cursor-pointer py-2 bg-white text-black font-bold rounded-full hover:bg-gray-300 transition-all">Process</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="h-full w-[1px] bg-[#5F5F5F]/30"></div>
+
+        <div class="w-[40%] flex flex-col justify-between gap-4">
+            <div class="w-full">
+                <h1 class="text-white ">Nama : Raka alfarezi</h1>
+                <h1 class="text-white ">Nim : 4112755201250077</h1>
+            </div>
+            <div class="h-[60%] w-full flex flex-col items-end justify-end p-4">
+                <input readonly id="display"
+                    class="w-full text-right text-3xl font-medium text-white bg-transparent focus:outline-none"
+                    type="text" placeholder="masukan soal">
+            </div>
+
+            <div class="w-full h-[1px] bg-[#5F5F5F]/30"></div>
+
+            <div class="grid grid-cols-4 gap-3">
+                <button class="bg-[#212121] text-white py-4 rounded-xl text-xl font-semibold hover:bg-gray-700 transition">e</button>
+                <button class="bg-[#001133] text-blue-100 py-4 rounded-xl text-xl font-semibold hover:opacity-80 transition btn-clear">CE</button>
+                <button class="bg-[#001133] text-blue-100 py-4 rounded-xl text-xl font-semibold hover:opacity-80 transition btn-clear">C</button>
+                <button class="bg-[#220000] text-red-100 py-4 rounded-xl flex items-center justify-center btn-back">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414A2 2 0 0010.828 19H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z" />
+                    </svg>
+                </button>
+
+                <button class="bg-[#555555] text-white py-4 rounded-xl text-2xl btn-val">7</button>
+                <button class="bg-[#555555] text-white py-4 rounded-xl text-2xl btn-val">8</button>
+                <button class="bg-[#555555] text-white py-4 rounded-xl text-2xl btn-val">9</button>
+                <button class="bg-[#1a1a1a] text-white py-4 rounded-xl text-2xl btn-val">÷</button>
+
+                <button class="bg-[#555555] text-white py-4 rounded-xl text-2xl btn-val">4</button>
+                <button class="bg-[#555555] text-white py-4 rounded-xl text-2xl btn-val">5</button>
+                <button class="bg-[#555555] text-white py-4 rounded-xl text-2xl btn-val">6</button>
+                <button class="bg-[#1a1a1a] text-white py-4 rounded-xl text-2xl btn-val">×</button>
+
+                <button class="bg-[#555555] text-white py-4 rounded-xl text-2xl btn-val">1</button>
+                <button class="bg-[#555555] text-white py-4 rounded-xl text-2xl btn-val">2</button>
+                <button class="bg-[#555555] text-white py-4 rounded-xl text-2xl btn-val">3</button>
+                <button class="bg-[#1a1a1a] text-white py-4 rounded-xl text-2xl btn-val">−</button>
+
+                <button id="powerBtn" class="bg-[#555555] text-white py-4 rounded-xl text-2xl relative">x<sub
+                        class="text-xs">2</sub></button>
+                <button class="bg-[#555555] text-white py-4 rounded-xl text-2xl btn-val">0</button>
+                <button class="bg-[#555555] text-white py-4 rounded-xl text-2xl btn-val">.</button>
+                <button class="bg-[#1a1a1a] text-white py-4 rounded-xl text-2xl btn-val">+</button>
+            </div>
+        </div>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>
